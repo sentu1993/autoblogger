@@ -1,70 +1,72 @@
-# AI Auto-Blogging Engine
+<p align="center"><img src="assets/banner.svg" width="100%" alt="Autoblogger: AI blog automation from RSS and news to WordPress and Webflow" /></p>
 
-An automated content generation and publishing system that turns RSS feeds and News APIs into SEO-optimized blog posts using AI.
+# Autoblogger: AI Blog Automation for WordPress and Webflow
+
+Autoblogger turns RSS feeds and news sources into SEO-ready blog posts, then publishes them to WordPress, Webflow or any webhook on a schedule you set.
+
+<p align="center"><img src="https://github.com/user-attachments/assets/154c6742-a1ba-4083-a5c0-4fea696050ed" width="100%" alt="Autoblogger dashboard" /></p>
 
 ## Features
 
-- **RSS & News API Ingestion**: Automatically fetch the latest articles from your favorite sources.
-- **AI-Powered Rewriting**: Uses OpenAI or Google Gemini to rewrite content from scratch, ensuring 0% plagiarism.
-- **SEO Optimization**: Automatically generates SEO-friendly titles, meta descriptions, and structured HTML (H1-H3).
-- **Automated Publishing**: Push content directly to WordPress, Webflow, or custom webhooks.
-- **Smart Scheduling**: Configure how often you want to publish.
-- **Media Management**: Extracts or generates images for your posts.
+- **RSS and news sources:** collects new articles automatically
+- **AI writing:** drafts new posts with OpenAI or Google Gemini
+- **SEO checks:** scores title length, meta description, headings and keywords
+- **Publishing:** WordPress, Webflow and custom webhooks
+- **Scheduling:** set how often each project publishes
+- **Dashboard:** manage projects, sources, posts and schedules in one place
 
-## Tech Stack
+Review drafts before they go live, and make sure you have the right to reuse your sources.
 
-- **Backend**: FastAPI (Python)
-- **Database**: PostgreSQL with SQLModel
-- **Task Queue**: Celery with Redis
-- **Frontend**: Next.js, Tailwind CSS, Lucide React
-- **Infrastructure**: Docker & Docker Compose
-- **AI**: OpenAI GPT-4, Google Gemini Pro
+## Tech stack
 
-## Getting Started
+FastAPI, SQLModel, PostgreSQL, Celery, Redis, Next.js, Tailwind CSS and Docker.
 
-### Prerequisites
+## Quick start
 
-- Docker and Docker Compose
-- OpenAI or Gemini API Key
+You need Docker, Docker Compose and an OpenAI or Gemini API key.
 
-### Setup
+```bash
+git clone https://github.com/sentu1993/autoblogger.git
+cd autoblogger
+```
 
-1. Clone the repository.
-2. Copy `.env.example` to `.env` and fill in your API keys.
-3. Run `docker-compose up --build`.
+Create a `.env` file in the project folder:
 
-### Environment Variables
+```env
+DATABASE_URL=postgresql://postgres:postgres@db:5432/autoblogger
+REDIS_URL=redis://redis:6379/0
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+ENCRYPTION_KEY=use-a-random-32-character-string
+SECRET_KEY=use-a-long-random-string
+```
 
-See [.env](.env) for the required configuration.
+Then start it:
 
+```bash
+docker-compose up --build
+```
 
-
-## Project Structure
-
-- `backend/`: FastAPI application, database models, and Celery tasks.
-- `frontend/`: Next.js dashboard for managing projects and sources.
-- `infrastructure/`: Additional configuration for deployment.
-
-
-## License
-
-This project is open-source and available for the community.
+The dashboard runs at `http://localhost:3000` and the API at `http://localhost:8000`. For hosting, see the [deployment guide](DEPLOYMENT.md).
 
 ## Screenshots
 
-<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/154c6742-a1ba-4083-a5c0-4fea696050ed" />
+<img src="https://github.com/user-attachments/assets/fe9ccec5-92d3-4cfb-8276-517175ecdc65" width="49%" alt="Autoblogger screenshot 2" />
+<img src="https://github.com/user-attachments/assets/176aae58-a28b-4900-9d4d-de3d1de5e7dc" width="49%" alt="Autoblogger screenshot 3" />
+<img src="https://github.com/user-attachments/assets/f0687729-27dc-446d-a2c7-79573cdb5693" width="49%" alt="Autoblogger screenshot 4" />
+<img src="https://github.com/user-attachments/assets/7c5a2afd-15aa-4604-b73a-9b473d52075f" width="49%" alt="Autoblogger screenshot 5" />
 
+## Project structure
 
-<img width="1900" height="840" alt="image" src="https://github.com/user-attachments/assets/fe9ccec5-92d3-4cfb-8276-517175ecdc65" />
+```text
+backend/    FastAPI app, database models and Celery tasks
+frontend/   Next.js dashboard
+```
 
+## Contributing
 
-<img width="1505" height="642" alt="image" src="https://github.com/user-attachments/assets/176aae58-a28b-4900-9d4d-de3d1de5e7dc" />
+Issues and pull requests are welcome.
 
+## About the author
 
-<img width="1887" height="850" alt="image" src="https://github.com/user-attachments/assets/f0687729-27dc-446d-a2c7-79573cdb5693" />
-
-
-<img width="1532" height="807" alt="image" src="https://github.com/user-attachments/assets/7c5a2afd-15aa-4604-b73a-9b473d52075f" />
-
-
-
+Built by [Souptik Guha Roy](https://github.com/sentu1993), AI engineer and technical virtual assistant. See more work at [souptik.site](https://souptik.site).
